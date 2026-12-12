@@ -1,0 +1,13 @@
+# Local configuration
+/config.php
+
+# Runtime cache data (keep cache/.htaccess tracked)
+/cache/*.json
+/cache/*.tmp
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
