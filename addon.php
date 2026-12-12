@@ -3,7 +3,7 @@ declare(strict_types=1); require __DIR__.'/config.php'; require __DIR__.'/includ
 $id=trim((string)($_GET['id']??''));$channel=(string)($_GET['kanaal']??'');$version=trim((string)($_GET['versie']??''));$channels=isset(API_ENDPOINTS[$channel])?[$channel]:['stable','beta','dev'];$data=loadChannels($channels);$addon=null;
 foreach($data['items']as$i)if(($i['addonId']??null)===$id&&($i['channel']??null)===$channel&&(string)($i['addonVersionName']??'')===$version){$addon=$i;break;}
 http_response_code($addon?200:404);layoutStart($addon?displayValue($addon['displayName']??null):'Add-on niet gevonden'); ?>
-<p class="back"><a href="<?=h(indexReturnUrl($_GET['terug']??null))?>">← Terug naar het add-onoverzicht</a></p><?php if(!$addon):?><h1>Add-on niet gevonden</h1><p>Deze add-on is niet meer beschikbaar in de actuele lijst. Ga terug naar het overkicht om beschikbare add-ons te bekijken.</p><?php else:
+<p class="back"><a href="<?=h(indexReturnUrl($_GET['terug']??null))?>">← Terug naar het add-onoverzicht</a></p><?php if(!$addon):?><h1>Add-on niet gevonden</h1><p>Deze add-on is niet meer beschikbaar in de actuele lijst. Ga terug naar het overzicht om beschikbare add-ons te bekijken.</p><?php else:
 $translationParams = [
     'addon' => (string)($addon['displayName'] ?? ''),
     'dev' => (string)($addon['publisher'] ?? ''),
