@@ -1,2 +1,1 @@
-# Deny direct HTTP access to cached application data.
 Require all denied
