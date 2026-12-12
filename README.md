@@ -16,8 +16,8 @@ This is an independent project. It is not an official NV Access product and is n
 - Sort results by name, add-on version, release channel, minimum NVDA version, last-tested NVDA version or publisher.
 - Open a detail page for an individual add-on release.
 - View download, source-code and homepage links, description, publisher, version, channel, license, compatibility metadata and SHA-256 checksum when supplied by the Store.
-- Use the latest stable NVDA release as the default compatibility filter.
-- Continue displaying previously retrieved data when an upstream source is temporarily unavailable.
+- Use the latest stable NVDA release as the default compatibility filter when the release list is available.
+- Use previously cached channel data when an upstream request fails and a valid cache is available.
 
 The interface and user-facing text are currently in Dutch. The application also contains NVDA-NL-specific branding, footer links and a link to the NVDA-NL add-on translation request form. These elements are not configurable in this version. Making the language, branding and organization-specific links configurable is outside the scope of the current version.
 
@@ -102,6 +102,7 @@ The compatibility filter uses both metadata fields. The minimum NVDA version mus
 - `cache/` — runtime cache directory; direct HTTP access is denied by its `.htaccess` file.
 - `tests/run.php` — automated checks for selected validation and compatibility functions.
 - `.htaccess` — Apache rewrite and access-control rules.
+- `SECURITY.md` — instructions for privately reporting suspected security vulnerabilities.
 
 ## Known limitations and deployment notes
 
@@ -115,9 +116,13 @@ The compatibility filter uses both metadata fields. The minimum NVDA version mus
 - The HTTPS redirect in the root `.htaccess` must match the canonical hostname configured for your Apache virtual host.
 - The application does not require a database or user accounts. The web server may still keep its normal access and error logs.
 
+## Security
+
+To report a suspected security vulnerability, follow the instructions in [SECURITY.md](SECURITY.md).
+
 ## Tests
 
-The repository includes a small PHP test script. Run it from the application directory with:
+The repository includes a small PHP test script. Create `config.php` from `config.sample.php` before running it, then run the following command from the application directory:
 
 ```sh
 php tests/run.php
