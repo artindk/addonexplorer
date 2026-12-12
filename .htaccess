@@ -1,0 +1,24 @@
+# Enable mod_rewrite
+RewriteEngine On
+
+# Redirect HTTP to HTTPS using the canonical name configured for this Apache virtual host.
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [R=301,L,NE]
+
+# Deny direct access to internal directories
+RewriteRule ^(includes|tests)(/|$) - [F,L,NC]
+
+# Deny direct access to configuration and documentation files
+<FilesMatch "^(config\.php|README\.md)$">
+    Require all denied
+</FilesMatch>
+
+# Deny access to hidden files
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Deny access to backup and temporary files
+<FilesMatch "\.(bak|old|orig|save|swp|sql|log|zip)$">
+    Require all denied
+</FilesMatch>
