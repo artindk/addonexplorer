@@ -30,7 +30,7 @@ The interface and user-facing text are currently in Dutch. The application also 
 - Apache HTTP Server 2.4 or later for the supplied `.htaccess` access-control rules.
 - A cache directory writable by the PHP process.
 
-The supplied `.htaccess` files use Apache's rewrite and authorization directives. Apache must allow these directives in `.htaccess` files (for example, through an appropriate `AllowOverride` setting). The root `.htaccess` currently includes an HTTPS redirect for the hostname used by the original deployment. Before deploying under a different hostname, review and adapt that redirect. If you use another web server, configure equivalent HTTPS redirection and access restrictions yourself. The supplied `.htaccess` files are not interpreted by PHP's built-in development server.
+The supplied `.htaccess` files use Apache's rewrite and authorization directives. Apache must allow these directives in `.htaccess` files (for example, through an appropriate `AllowOverride` setting). The root `.htaccess` includes an HTTPS redirect. Review and adapt the redirect to match the canonical hostname configured for your Apache virtual host. If you use another web server, configure equivalent HTTPS redirection and access restrictions yourself. The supplied `.htaccess` files are not interpreted by PHP's built-in development server.
 
 ## Installation
 
@@ -39,7 +39,7 @@ The supplied `.htaccess` files use Apache's rewrite and authorization directives
 3. Review the settings in `config.php`, especially the cache directory and external endpoint URLs.
 4. Ensure that the PHP process can create and update files in the cache directory.
 5. Keep both supplied `.htaccess` files in place. The root file protects internal paths and files; `cache/.htaccess` denies direct HTTP access to cached data.
-6. Review the HTTPS redirect in the root `.htaccess` for the hostname used by your deployment, then open the application through your web server over HTTPS.
+6. Review the HTTPS redirect in the root `.htaccess` and ensure it matches the canonical hostname configured for your Apache virtual host, then open the application through your web server over HTTPS.
 
 Do not overwrite your local `config.php` when updating the application. It is intentionally excluded from version control. Use `config.sample.php` as a reference if new settings are introduced in a later version.
 
@@ -112,7 +112,7 @@ The compatibility filter uses both metadata fields. The minimum NVDA version mus
 - Add-on metadata and compatibility declarations originate from the Add-on Store and are not independently verified by this application.
 - Availability and freshness of displayed data depend on the upstream NV Access services and the local cache.
 - The supplied access-control rules are for Apache 2.4 or later. A different web server needs equivalent rules to protect internal files and the cache directory.
-- The HTTPS redirect in the root `.htaccess` is currently configured for the original deployment hostname and must be reviewed before deployment under another hostname.
+- The HTTPS redirect in the root `.htaccess` must match the canonical hostname configured for your Apache virtual host.
 - The application does not require a database or user accounts. The web server may still keep its normal access and error logs.
 
 ## Tests
