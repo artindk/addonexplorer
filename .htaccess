@@ -1,24 +1,25 @@
-# Enable mod_rewrite
+# Schakel mod_rewrite in
 RewriteEngine On
 
-# Redirect HTTP to HTTPS using the canonical name configured for this Apache virtual host.
+# HTTP omleiden naar HTTPS
+RewriteCond %{HTTP_HOST} ^addons\.nvdanl\.org$ [NC]
 RewriteCond %{HTTPS} !=on
-RewriteRule ^ https://%{SERVER_NAME}%{REQUEST_URI} [R=301,L,NE]
+RewriteRule ^ https://addons.nvdanl.org%{REQUEST_URI} [R=301,L,NE]
 
-# Deny direct access to internal directories
+# Blokkeer rechtstreekse toegang tot interne mappen
 RewriteRule ^(includes|tests)(/|$) - [F,L,NC]
 
-# Deny direct access to configuration and documentation files
+# Blokkeer configuratie- en documentatiebestanden
 <FilesMatch "^(config\.php|README\.md)$">
     Require all denied
 </FilesMatch>
 
-# Deny access to hidden files
+# Blokkeer verborgen bestanden
 <FilesMatch "^\.">
     Require all denied
 </FilesMatch>
 
-# Deny access to backup and temporary files
+# Blokkeer back-up- en tijdelijke bestanden
 <FilesMatch "\.(bak|old|orig|save|swp|sql|log|zip)$">
     Require all denied
 </FilesMatch>
