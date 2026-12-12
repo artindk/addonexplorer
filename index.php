@@ -120,6 +120,13 @@ layoutStart('Add-ons doorzoeken');
     <p>De officiële Add-on Store is ook rechtstreeks vanuit NVDA toegankelijk via de optie ‘Add-on store’ onder het menu Extra.</p>
 </section>
 
+<div class="notice" role="note" aria-labelledby="veiligheidswaarschuwing">
+    <strong id="veiligheidswaarschuwing">Let op: veiligheid en verantwoordelijkheid</strong>
+    <p>Add-ons in de Add-on Store zijn ontwikkeld door derden. NV Access voert een basiscontrole uit op de metadata, maar de ontwikkelaar blijft verantwoordelijk voor de juiste werking van een add-on.</p>
+    <p>Daarnaast worden add-ons automatisch gescand via VirusTotal. De resultaten van deze scans zijn ook beschikbaar vanuit de ingebouwde Add-on Store in NVDA.</p>
+    <p>Ook voor de veiligheid van een add-on blijft de ontwikkelaar verantwoordelijk. NV Access en NVDA-NL kunnen de veiligheid van add-ons niet garanderen.</p>
+</div>
+
 <section class="panel" aria-labelledby="zoekkop">
     <h2 id="zoekkop">Add-ons zoeken en filteren</h2>
     <form method="get" action="index.php">
